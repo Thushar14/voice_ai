@@ -1,51 +1,86 @@
+/* Design tokens */
+:root {
+  color-scheme: dark;
+
+  --page: #0f172a;
+  --panel: #020617;
+  --field: var(--page);
+  --text: #ffffff;
+  --text-muted: #94a3b8;
+  --action: #2563eb;
+  --action-hover: #1d4ed8;
+  --action-pressed: #1e40af;
+  --track: #334155;
+  --signal: #38bdf8;
+  --border-control: #64748b;
+  --danger: #fca5a5;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-round: 50%;
+
+  --size-card: 410px;
+  --size-field: 124px;
+  --size-loader: 40px;
+  --size-loader-stroke: 4px;
+  --size-focus: 3px;
+
+  --font-sans: Arial, sans-serif;
+}
+
+/* Type styles */
+.title { font: 700 32px/40px var(--font-sans); }
+.body { font: 400 16px/24px var(--font-sans); }
+.button-label { font: 400 16px/24px var(--font-sans); }
+.label { font: 700 14px/20px var(--font-sans); }
+.caption { font: 400 14px/20px var(--font-sans); }
+
+/* Page */
 body {
-  font-family: Arial, sans-serif;
-  background: #0f172a;
-  color: white;
+  box-sizing: border-box;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--page);
+  color: var(--text);
 }
 
-.container {
-  background: #020617;
-  padding: 30px;
-  border-radius: 12px;
-  width: 350px;
-  text-align: center;
-}
+/* Auto margins center the card without cutting off its top on short screens. */
+body > .vt-card { margin: auto; }
 
-button {
-  background: #2563eb;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-}
+/* Components */
+.vt-card, .vt-button, .vt-field, .vt-message, .vt-loader { box-sizing: border-box; }
+.vt-card { width: 100%; max-width: var(--size-card); padding: var(--space-8); background: var(--panel); color: var(--text); border-radius: var(--radius-card); text-align: center; }
+.vt-card h1, .vt-card p { margin: 0; }
+@media (max-width: 479px) { .vt-card { padding: var(--space-6); } }
 
-textarea {
-  width: 100%;
-  height: 100px;
-  margin-top: 15px;
-  border-radius: 8px;
-  padding: 10px;
-  resize: none;
-}
+.vt-button { padding: var(--space-3) var(--space-5); border: 1px solid transparent; border-radius: var(--radius-control); background: var(--action); color: var(--text); cursor: pointer; }
+.vt-button:hover { background: var(--action-hover); }
+.vt-button:active { background: var(--action-pressed); }
+.vt-button:focus-visible, .vt-field:focus-visible { outline: var(--size-focus) solid var(--signal); outline-offset: 2px; }
+.vt-button:disabled { background: transparent; border-color: var(--track); color: var(--text-muted); cursor: not-allowed; }
 
-.loader {
-  margin: 15px auto;
-  width: 40px;
-  height: 40px;
-  border: 4px solid #334155;
-  border-top: 4px solid #38bdf8;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  display: none;
-}
+.vt-field-label { display: block; margin-bottom: var(--space-1); text-align: left; color: var(--text); }
+.vt-field { display: block; width: 100%; min-height: var(--size-field); margin: 0; padding: var(--space-3); border: 1px solid var(--border-control); border-radius: var(--radius-control); background: var(--field); color: var(--text); resize: none; }
+.vt-field::placeholder { color: var(--text-muted); opacity: 1; }
 
-@keyframes spin {
-  100% { transform: rotate(360deg); }
-}
+.vt-loader-row { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); color: var(--text-muted); }
+.vt-loader-row[hidden], .vt-message[hidden] { display: none; }
+.vt-loader { width: var(--size-loader); height: var(--size-loader); border: var(--size-loader-stroke) solid var(--track); border-top-color: var(--signal); border-radius: var(--radius-round); animation: vt-spin 1s linear infinite; }
+@keyframes vt-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .vt-loader { animation: none; } }
+
+.vt-message { margin: 0; padding: var(--space-3); border: 1px solid var(--danger); border-radius: var(--radius-control); color: var(--danger); text-align: left; }
+
+.vt-recorder { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-4); }
+.vt-recorder > .vt-button { align-self: center; margin-top: var(--space-2); }
+.vt-recorder-intro { display: flex; flex-direction: column; gap: var(--space-2); }
